@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ny 🤍</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:radial-gradient(circle at top,#1a1022,#0b0b0f 60%);
+    font-family:'Segoe UI',sans-serif;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    max-width:420px;
+    padding:30px;
+}
+
+.title{
+    font-size:38px;
+    font-weight:700;
+    margin-bottom:40px;
+    opacity:0.9;
+}
+
+.text{
+    font-size:18px;
+    line-height:1.6;
+    min-height:120px;
+    transition:opacity 0.4s ease;
+}
+
+.heart{
+    margin-top:40px;
+    font-size:70px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.heart:active{
+    transform:scale(0.9);
+}
+
+.fade{
+    opacity:0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="title">Ny, amor 🤍</div>
+    <div class="text" id="text">
+        (toque no coração)
+    </div>
+    <div class="heart" id="heart" onclick="nextVerse()">🤍</div>
+</div>
+
+<script>
+
+const verses = [
+
+"Eu poderia começar dizendo que te amo.",
+
+"Mas isso você já sabe.",
+
+"O que talvez você não saiba…",
+
+"é o quanto você mudou meus dias sem perceber.",
+
+"Eu não lembro o dia exato que a gente se conheceu.",
+
+"E sinceramente… não importa.",
+
+"Porque o que importa é que, em algum momento,",
+
+"você deixou de ser só alguém…",
+
+"e virou parte de mim.",
+
+"Virou pensamento automático.",
+
+"Virou vontade de contar tudo.",
+
+"Virou a notificação que eu espero.",
+
+"Virou a paz no meio do caos.",
+
+"Eu amo o seu jeitinho.",
+
+"Meigo.",
+
+"Fofo.",
+
+"Às vezes distraído.",
+
+"Às vezes todo concentrado nas suas nerdices 🤍",
+
+"Mas sempre você.",
+
+"E eu amo você exatamente assim.",
+
+"Você melhora meu dia sem perceber.",
+
+"Você me faz rir quando eu nem tava com vontade.",
+
+"Você me acalma quando tudo parece pesado.",
+
+"E talvez você não tenha ideia do quanto isso é raro.",
+
+"Eu amo que você me ama.",
+
+"Amo a gente.",
+
+"Amo o jeito que nossas conversas começam bobas",
+
+"e de repente viram profundas.",
+
+"Você é minha paz.",
+
+"Minha notificação favorita.",
+
+"Meu 'tô pensando em você' aleatório.",
+
+"Meu abrigo."
+
+];
+
+let index = -1;
+const text = document.getElementById("text");
+const heart = document.getElementById("heart");
+
+function nextVerse(){
+
+    text.classList.add("fade");
+
+    setTimeout(()=>{
+
+        index++;
+
+        if(index < verses.length){
+            text.innerHTML = verses[index];
+        }else{
+            text.innerHTML = "Obrigado por ler amor, eu te amo 🤍🖤";
+            heart.innerHTML = "🖤";
+            heart.onclick = null;
+        }
+
+        text.classList.remove("fade");
+
+    },200);
+}
+
+</script>
+
+</body>
+</html>
